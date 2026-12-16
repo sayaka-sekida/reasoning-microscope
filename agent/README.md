@@ -8,14 +8,13 @@ release.
 |---|---|---|
 | `observation_protocol.md` | the observation protocol: the steps of one hypothesis-driven SEM/EDS analysis | a Claude Code skill (hence `name: sem-eds-analysis` in its header) |
 | `instrument_operating_procedure.md` | the order of the FE-EPMA tools in a measurement session and what to check at each step | read by the agent during a session (in the laboratory it was named `EPMA_MEASUREMENT_PROCEDURE.md`; references to it now point to this file) |
-| `skeptic_subagent.md` | the skeptic sub-agent, which tries to refute the interpretation before the conclusion is written | a Claude Code sub-agent (hence `name: panel-skeptic`) |
 
 **What is not in this release.** The documents refer to parts of the laboratory's system that are not
 released. These include:
 - other procedure documents: `EPMA_REMOTE_ACCESS.md` (tool specifications) and `RECALL_POLICY.md` (the order and depth of literature searches);
 - `CLAUDE.md`, the standing rules of the laboratory's agent (conventions, skeptic review, evidence tags);
 - the domain-knowledge topic `epma_sem_instrument`;
-- the other panel sub-agents (`panel-metallurgy`, `panel-computation`, `panel-literature`);
+- the panel sub-agents (`panel-*`) that the protocol names. They were not registered in the runs of the paper: the agent delegated to general-purpose sub-agents and wrote their roles in the prompts;
 - the operator notification (`notify_operator`);
 - the loading manifests (`prompts/sem_manifest_*.md`), the execution-session briefs written for each run, and the folder of images to analyse (`test_img/`);
 - the instrument manuals indexed in the laboratory's search index (their source IDs start with `manual_`);

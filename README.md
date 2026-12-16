@@ -6,7 +6,7 @@ This repository holds the code of the system described in the paper *An autonomo
 
 The repository contains two parts:
 
-- three MCP (Model Context Protocol) servers, which give the agent its MCP tools for searching the knowledge base (fully implemented), for operating the FE-EPMA and for thermodynamic calculations. The instrument and calculation MCP tools implement their names, arguments and descriptions; you write the code that operates the instrument and runs the calculations. Without it, a dummy answers, and the EPMA dummy also checks the order of the procedure;
+- three MCP (Model Context Protocol) servers, which give the agent its MCP tools for searching the knowledge base (fully implemented), for operating the FE-EPMA and for thermodynamic calculations. The thermodynamic MCP tools include the implementation used in the paper, which runs Thermo-Calc through TC-Python. The instrument MCP tools implement their names, arguments and descriptions; you write the code that operates the instrument. Without an implementation, a dummy answers, and the EPMA dummy also checks the order of the procedure;
 - the observation protocol and the instrument operating procedure that were given to the agent.
 
 ## What is included
@@ -17,8 +17,8 @@ The repository contains two parts:
 | `src/reasoning_microscope/research/` | The search of external literature services (`search_papers`) and of the measurement ledger. |
 | `src/reasoning_microscope/measure/` | Reading the measurement ledger. `store.py` records the layout of the ledger (`SCHEMA`), and `specimen.py` the format of the specimen ledger. |
 | `src/reasoning_microscope/infra/` | Searching the retrieval index (a Chroma vector database for semantic search), the practical knowledge notes and the experiment insights, and the knowledge graph (`knowledge_links.py`). |
-| `src/reasoning_microscope/instruments/` | Templates of the MCP tools for operating the FE-EPMA (`epma/`) and for thermodynamic calculations (`thermo/`). Each is a class that fixes only the names, arguments and descriptions of the MCP tools the agent used in the paper; it contains no code that operates an instrument or runs a calculation. Inherit the class and write the code that calls your own instrument or calculation software, and the agent can use the MCP tools as in the paper. Without that code, the MCP tools run with a dummy: the EPMA dummy returns fixed values, and the thermodynamic dummy answers that no calculation was done. |
-| `agent/` | The observation protocol, the instrument operating procedure and the definition of the skeptic sub-agent (a second agent that tries to refute the first agent's interpretations), |
+| `src/reasoning_microscope/instruments/` | Templates of the MCP tools for operating the FE-EPMA (`epma/`) and for thermodynamic calculations (`thermo/`). Each is a class that fixes the names, arguments and descriptions of the MCP tools the agent used in the paper. Inherit the class and write the code that calls your own instrument or calculation software, and the agent can use the MCP tools as in the paper. `thermo/tcpython.py` is the implementation of the thermodynamic MCP tools used in the paper (Thermo-Calc through TC-Python); there is no such implementation for the instrument. Without that code, the MCP tools run with a dummy: the EPMA dummy returns fixed values, and the thermodynamic dummy answers that no calculation was done. |
+| `agent/` | The observation protocol and the instrument operating procedure. |
 | `examples/` | A sample database made from synthetic data (two fictitious documents and a fictitious reference they cite, one synthetic EBSD measurement, one specimen, one topic and one experiment insight). |
 | `condition_list/exp_list.xlsx` | The heat-treatment conditions and measured properties of the three tempered SCM435 steel specimens examined in the paper. The columns are `ExpID`, `ExpDate`, `SampleDate`, `SampleNo`, `SampleName`, `NotchDepth(um)`, `Temperature-1(degC)` and `time-1(s)`, followed by the measured properties (the unit in parentheses). `query_experiments`, `get_experiment_results` and the node `exp:<ExpID>` read it. |
 
@@ -26,7 +26,7 @@ The repository contains two parts:
 
 - **The EBSD analysis.** It is released as a separate library, [`ebsdkit`](https://github.com/sayaka-sekida/ebsdkit).
 - **SEM/EPMA control.** The code that operates the FE-EPMA uses the manufacturer's external control interface, which is covered by a non-disclosure agreement. This code is not included. Instead, a template that fixes the names, arguments and descriptions of the MCP tools the agent uses (`src/reasoning_microscope/instruments/epma/`) is included; implement the code that operates your instrument and plug it in.
-- **The implementation of the thermodynamic calculations.** The server in the paper runs Thermo-Calc calculations through TC-Python, including DICTRA and TC-PRISMA, which need a commercial licence. This server is not included. Instead, a template that fixes the names, arguments and descriptions of the MCP tools the agent uses (`src/reasoning_microscope/instruments/thermo/`) is included; you write the code that runs the calculations.
+- **Thermodynamic MCP tools that the agent did not call in the paper.** The laboratory's server has 42 of them, including DICTRA diffusion simulations; only the 11 the agent called are included (`src/reasoning_microscope/instruments/thermo/tcpython.py`). They need Thermo-Calc with licences for TC-Python, the databases (the paper used TCFE12 and MOBFE7) and, for `precipitation_isothermal`, TC-PRISMA.
 - **Data.**
   - Measurement data and the ledgers are available from the corresponding author on reasonable request (see Data availability in the paper).
 
@@ -232,7 +232,12 @@ $env:EPMA_BACKEND = "my_epma:MyEpma"
 python -m reasoning_microscope.instruments.epma.server
 ```
 
-Thermodynamic calculations work the same way: name a class that inherits `ThermoBackend` in `THERMO_BACKEND`.
+Thermodynamic calculations work the same way: name a class that inherits `ThermoBackend` in `THERMO_BACKEND`. To use the Thermo-Calc implementation of the paper, install TC-Python into the Python environment of the server and set
+
+```powershell
+$env:THERMO_BACKEND = "reasoning_microscope.instruments.thermo.tcpython:TcPythonBackend"
+python -m reasoning_microscope.instruments.thermo.server
+```
 
 ## Citation
 

@@ -2,11 +2,11 @@
 
 [English](README.md)
 
-このリポジトリには、論文 *An autonomous reasoning microscope with two decades of steel research knowledge examines metallurgical mechanisms* で述べたシステムのコードを収めています。このシステムでは、AI エージェント(Claude Code。Anthropic のコーディング用エージェント)が、電界放出形電子プローブマイクロアナライザ(FE-EPMA)で鋼の試料を観察し、観察した組織の背後にある金属学的な機構を説明します。エージェントは論文・測定データから作った知識ベースを検索して推論の根拠にします。
+このリポジトリには、論文 *An autonomous reasoning microscope with two decades of steel research knowledge examines metallurgical mechanisms* で述べたシステムのコードを収めています。このシステムでは、AI エージェント(Claude Code。Anthropic のコーディング用エージェント)が、電界放出形電子プローブマイクロアナライザ(FE-EPMA)で試料の観察と課題に応じた考察を行います。エージェントは論文・測定データから作った知識ベースを検索して推論の根拠にします。
 
 リポジトリは次の 2 つからなります。
 
-- MCP(Model Context Protocol) サーバー 3 つ。知識ベースの検索(中身まで実装)、FE-EPMA の操作、熱力学計算の MCP ツールをエージェントに渡します。装置と計算の MCP ツールは名前・引数・説明文までを実装し、装置を動かす処理と計算の処理は利用者が書きます。書かなければダミーが答え、EPMA のダミーは手順の順序も検査します。
+- MCP(Model Context Protocol) サーバー 3 つ。知識ベースの検索、FE-EPMA の操作、熱力学計算の MCP ツールをエージェントに渡します。熱力学計算の MCP ツールは、論文で使った実装(TC-Python を通して Thermo-Calc で計算する)も含みます。装置の MCP ツールは名前・引数・説明文までを実装し、装置制御の処理は利用者の実験環境に応じて利用者が書きます。
 - エージェントに渡した観察手順書と装置の操作手順書。
 
 ## 含まれるもの
@@ -17,8 +17,8 @@
 | `src/reasoning_microscope/research/` | 外部の文献サービスの検索(`search_papers`)と測定台帳の検索。 |
 | `src/reasoning_microscope/measure/` | 測定台帳の読み取り。`store.py` に台帳の構成(`SCHEMA`)を、`specimen.py` に試料台帳の書式を記しています。 |
 | `src/reasoning_microscope/infra/` | 検索索引(意味検索のための Chroma ベクトルデータベース)、実務知識ノート、実験知見の検索と、知識グラフ(`knowledge_links.py`)。 |
-| `src/reasoning_microscope/instruments/` | FE-EPMA の操作(`epma/`)と熱力学計算(`thermo/`)の MCP ツールの型。論文でエージェントが使った MCP ツールの名前・引数・説明文だけを決めたクラスで、装置を動かす処理や計算の処理は入っていません。利用者がこのクラスを継承して、手元の装置や計算ソフトを呼ぶ処理を書くと、論文と同じ MCP ツールとしてエージェントから使えます。処理を書かなければダミーで動きます。EPMA のダミーは固定の値を返し、熱力学計算のダミーは計算していないと返します。 |
-| `agent/` | エージェントに渡した観察の手順書、装置の操作手順書、懐疑役のサブエージェント(1 体目のエージェントの解釈を反証しようとする 2 体目のエージェント)の定義。 |
+| `src/reasoning_microscope/instruments/` | FE-EPMA の操作(`epma/`)と熱力学計算(`thermo/`)の MCP ツールの型。論文でエージェントが使った MCP ツールの名前・引数・説明文を決めたクラスです。利用者がこのクラスを継承して、手元の装置や計算ソフトを呼ぶ処理を書くと、MCP ツールとしてエージェントから使えます。`thermo/tcpython.py` は、論文で使った熱力学計算の MCP ツールの実装(TC-Python を通して Thermo-Calc で計算する)です。装置の実装は含みません。 |
+| `agent/` | エージェントに渡した観察の手順書と装置の操作手順書。 |
 | `examples/` | 合成データで作ったデータベースのサンプル(架空の文書 2 件とそれが引く架空の文献 1 件、合成の EBSD 測定 1 件、試料 1 件、トピック 1 件、実験知見 1 件)。 |
 | `condition_list/exp_list.xlsx` | 論文で調べた焼戻し SCM435 鋼 3 試料の熱処理条件と測定した特性。列は `ExpID`、`ExpDate`、`SampleDate`、`SampleNo`、`SampleName`、`NotchDepth(um)`、`Temperature-1(degC)`、`time-1(s)` と、測定した特性(括弧内は単位)です。`query_experiments`、`get_experiment_results` と、ノード `exp:<ExpID>` が読みます。 |
 
@@ -26,9 +26,9 @@
 
 - **EBSD の解析。** 別のライブラリ [`ebsdkit`](https://github.com/sayaka-sekida/ebsdkit) として公開します。
 - **SEM/EPMA の制御。** FE-EPMA を操作するコードは、機密保持契約の対象であるメーカーの外部制御インターフェースを使います。このコードは含みません。代わりに、エージェントが使う MCP ツールの名前・引数・説明文を決めた型(`src/reasoning_microscope/instruments/epma/`)を含みます。装置を動かす処理は利用者が実装して差し込んでください。
-- **熱力学計算の中身。** 論文のサーバーは TC-Python を通して Thermo-Calc の計算(DICTRA と TC-PRISMA を含む)を行うもので、商用ライセンスの購入が必要です。このサーバーは含みません。代わりに、エージェントが使う MCP ツールの名前・引数・説明文を決めた型(`src/reasoning_microscope/instruments/thermo/`)を含みます。計算の処理は利用者が書きます。
-- **データ。**
-  - 測定データと台帳は、相応の理由があれば責任著者から提供します(論文の Data availability を参照)。
+- **論文でエージェントが呼ばなかった熱力学計算の MCP ツール。** 研究室のサーバーには DICTRA の拡散計算を含めて 42 本あります。含むのは、エージェントが呼んだ 11 本だけです(`src/reasoning_microscope/instruments/thermo/tcpython.py`)。動かすには、Thermo-Calc と、TC-Python、データベース(論文では TCFE12 と MOBFE7)、`precipitation_isothermal` には TC-PRISMA のライセンスが要ります。
+- **データベース。**
+  - 測定データとそれらをまとめたデータベースは、相応の理由があれば責任著者から提供します。
 
 ## 動作環境
 
@@ -232,7 +232,12 @@ $env:EPMA_BACKEND = "my_epma:MyEpma"
 python -m reasoning_microscope.instruments.epma.server
 ```
 
-熱力学計算も同じで、`ThermoBackend` を継承したクラスを `THERMO_BACKEND` に指定します。
+熱力学計算も同じで、`ThermoBackend` を継承したクラスを `THERMO_BACKEND` に指定します。論文の Thermo-Calc の実装を使うときは、サーバーの Python 環境に TC-Python を入れて、次のように指定します。
+
+```powershell
+$env:THERMO_BACKEND = "reasoning_microscope.instruments.thermo.tcpython:TcPythonBackend"
+python -m reasoning_microscope.instruments.thermo.server
+```
 
 ## 引用
 

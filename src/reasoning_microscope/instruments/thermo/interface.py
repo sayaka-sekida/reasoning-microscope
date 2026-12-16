@@ -2,9 +2,9 @@
 Plug-in point for thermodynamic calculation (the tools of the tc-local server).
 
 In the paper, these tools were provided by a server that calls Thermo-Calc from TC-Python.
-That server needs a commercial license and is not included. Instead, the tool names,
-arguments and descriptions are kept here. The user inherits ThermoBackend and implements
-the methods with the calculation software at hand (Thermo-Calc, pycalphad, etc.).
+Its implementation of these tools is tcpython.TcPythonBackend, which needs Thermo-Calc and
+its licenses. With other calculation software, inherit ThermoBackend and implement the
+methods with the software at hand (pycalphad, etc.).
 
 Handling of the composition (done by the server before a method is called):
   composition (element -> wt%; Fe is the balance) > sample_lot_no (looked up in the table
