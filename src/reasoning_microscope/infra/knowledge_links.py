@@ -56,6 +56,9 @@ _NOT_FOUND = ("not found: no paper and no measurement has this ID. IDs of other 
               "Figures are not nodes: use the doc_id of the document the figure belongs to")
 
 
+_UUID = re.compile(r"[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}")
+
+
 # stores that a database may lack; their absence only removes the relations named with them
 _OPTIONAL_SOURCES = {
   "figures.jsonl": "figures cropped from documents",
@@ -691,8 +694,9 @@ class KnowledgeLinks:
       return Path(rows[0]["hdf5_path"])
     uuid = rows[0].get("exp_uuid") if rows else None
     if not uuid:
-      uuid = key if key.count("-") == 4 else self._exp_uuid_from_exp_list(key)
-    return self.management_dir / f"{uuid}.h5" if uuid else None
+      uuid = key if _UUID.fullmatch(key) else self._exp_uuid_from_exp_list(key)
+    # the file name comes from the caller or a ledger: accept only a UUID, so it stays in management_dir
+    return self.management_dir / f"{uuid}.h5" if uuid and _UUID.fullmatch(str(uuid)) else None
 
   def _exp_measurements(self, key: str) -> tuple[list[dict], list[dict]]:
     """Return the list of measurement data per instrument and the result values from the experiment's HDF5.
