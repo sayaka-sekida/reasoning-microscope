@@ -24,7 +24,7 @@ The repository contains two parts:
 
 ## What is not included
 
-- **The EBSD analysis.** It is released as a separate library, [`ebsdkit`](https://github.com/sayaka-sekida/ebsdkit).
+- **The EBSD analysis.** It is released as a separate library, [`ebsdkit`](https://github.com/sayaka-sekida/ebsdkit). The prior-austenite orientation reconstruction is not included in it.
 - **SEM/EPMA control.** The code that operates the FE-EPMA uses the manufacturer's external control interface, which is covered by a non-disclosure agreement. This code is not included. Instead, a template that fixes the names, arguments and descriptions of the MCP tools the agent uses (`src/reasoning_microscope/instruments/epma/`) is included; implement the code that operates your instrument and plug it in.
 - **Thermodynamic MCP tools that the agent did not call in the paper.** The laboratory's server has 42 of them, including DICTRA diffusion simulations; only the 11 the agent called are included (`src/reasoning_microscope/instruments/thermo/tcpython.py`). They need Thermo-Calc with licences for TC-Python, the databases (the paper used TCFE12 and MOBFE7) and, for `precipitation_isothermal`, TC-PRISMA.
 - **Data.**

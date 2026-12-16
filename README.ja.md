@@ -24,7 +24,7 @@
 
 ## 含まないもの
 
-- **EBSD の解析。** 別のライブラリ [`ebsdkit`](https://github.com/sayaka-sekida/ebsdkit) として公開します。
+- **EBSD の解析。** 別のライブラリ [`ebsdkit`](https://github.com/sayaka-sekida/ebsdkit) として公開します。旧オーステナイトの方位の再構築は含みません。
 - **SEM/EPMA の制御。** FE-EPMA を操作するコードは、機密保持契約の対象であるメーカーの外部制御インターフェースを使います。このコードは含みません。代わりに、エージェントが使う MCP ツールの名前・引数・説明文を決めた型(`src/reasoning_microscope/instruments/epma/`)を含みます。装置を動かす処理は利用者が実装して差し込んでください。
 - **論文でエージェントが呼ばなかった熱力学計算の MCP ツール。** 研究室のサーバーには DICTRA の拡散計算を含めて 42 本あります。含むのは、エージェントが呼んだ 11 本だけです(`src/reasoning_microscope/instruments/thermo/tcpython.py`)。動かすには、Thermo-Calc と、TC-Python、データベース(論文では TCFE12 と MOBFE7)、`precipitation_isothermal` には TC-PRISMA のライセンスが要ります。
 - **データベース。**
