@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.mcp.json
+runs/
+*.sqlite
+chroma*/
+!examples/store/chroma/
+*.egg-info/
+build/
+.ruff_cache/
+# the example database is part of the release
+!examples/store/
+!examples/store/**

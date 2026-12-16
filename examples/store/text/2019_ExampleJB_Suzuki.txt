@@ -1,0 +1,8 @@
+Synthetic example document (not a real paper). Impact toughness of tempered martensite.
+Abstract. This fictitious document exists only to demonstrate the search tools. Charpy impact tests of a
+tempered martensitic steel showed that tempering at 600 C raised the absorbed energy compared with
+tempering at 400 C.
+Results. Fracture surfaces after tempering at 400 C were mostly intergranular along prior-austenite grain
+boundaries, whereas those after tempering at 600 C were ductile dimples.
+Discussion. Coarse cementite films on prior-austenite grain boundaries are a known cause of embrittlement
+in this temperature range; spheroidisation at higher temperature reduces it.

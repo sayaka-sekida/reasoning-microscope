@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Reasoning microscope: code release"
+type: software
+version: "1.0.0"
+license: MIT
+authors:
+  - family-names: Sekida
+    given-names: Sayaka
+    affiliation: "Institute for Materials Research, Tohoku University"
+  - family-names: Xie
+    given-names: Yulin
+    affiliation: "Institute for Materials Research, Tohoku University"
+  - family-names: Zhang
+    given-names: Yongjie
+    affiliation: "Institute for Materials Research, Tohoku University"
+  - family-names: Nawafune
+    given-names: Yasuteru
+    affiliation: "SA Business Unit, JEOL Ltd."
+  - family-names: Furuhara
+    given-names: Tadashi
+    affiliation: "Research Center for Structural Materials, National Institute for Materials Science (NIMS)"
+  - family-names: Miyamoto
+    given-names: Goro
+    affiliation: "Institute for Materials Research, Tohoku University"
+# preferred-citation (the paper) is added after acceptance

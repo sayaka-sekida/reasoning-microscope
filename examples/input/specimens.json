@@ -1,0 +1,51 @@
+[
+  {
+    "specimen_id": "2021_ExampleJA_Yamada#synthetic_bcc",
+    "doc_id": "2021_ExampleJA_Yamada",
+    "name": "synthetic_bcc",
+    "composition": "Fe-0.2C-1.5Mn",
+    "form": "hot-rolled plate",
+    "naming_rule": "the file name of the EBSD map gives the specimen name",
+    "folder_patterns": [
+      "synthetic_bcc"
+    ],
+    "treatments": [
+      {
+        "seq": 1,
+        "kind": "austenitising",
+        "temperature_c": 900,
+        "time_s": 600,
+        "method": "tube furnace",
+        "atmosphere": "Ar",
+        "cooling": "water quench",
+        "purpose": "fully austenitic before quenching",
+        "source_section": "2.1"
+      },
+      {
+        "seq": 2,
+        "kind": "tempering",
+        "temperature_c": 600,
+        "time_s": 3600,
+        "method": "salt bath",
+        "cooling": "water quench",
+        "source_section": "2.1"
+      }
+    ],
+    "preparation": {
+      "polishing": "colloidal silica",
+      "surface": "TD plane",
+      "source_section": "2.2"
+    },
+    "measurement_plans": [
+      {
+        "technique": "EBSD",
+        "step_um": 0.5,
+        "accel_kv": 20,
+        "source_section": "2.3"
+      }
+    ],
+    "status": "confirmed",
+    "source_section": "2.1",
+    "note": "sample entry; replace with your own specimens"
+  }
+]

@@ -1,0 +1,9 @@
+Synthetic example document (not a real paper). Tempering of a low-carbon martensitic steel.
+Abstract. This fictitious document exists only to demonstrate the search tools of the reasoning microscope
+code release. A Fe-0.2C-1.5Mn steel was austenitised at 900 C, water quenched and tempered at 600 C for
+1 h. EBSD maps of the tempered martensite were acquired at 20 kV with a step of 0.5 um.
+Results. Tempering at 600 C lowered the kernel average misorientation (KAM) of the lath martensite, which
+indicates recovery of the dislocation substructure. Cementite particles coarsened along the lath boundaries.
+The prior-austenite grain size was about 20 um.
+Discussion. The decrease of KAM with tempering is attributed to the annihilation and rearrangement of
+dislocations. Mn partitioning to cementite was not measured in this example.

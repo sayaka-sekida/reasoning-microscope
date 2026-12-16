@@ -1,0 +1,22 @@
+{
+ "links": {
+  "2019_ExampleJB_Suzuki": [
+   {
+    "node": "2021_ExampleJA_Yamada",
+    "kind": "centroid",
+    "score": 0.91,
+    "rank": 1,
+    "margin_over_median": 0.0
+   }
+  ],
+  "2021_ExampleJA_Yamada": [
+   {
+    "node": "2019_ExampleJB_Suzuki",
+    "kind": "centroid",
+    "score": 0.91,
+    "rank": 1,
+    "margin_over_median": 0.0
+   }
+  ]
+ }
+}
